@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="tr" data-tema="mor">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#2e1248" id="meta-theme">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ZYVENİS YKS">
+  <title>ZYVENİS YKS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@900&family=Nunito:wght@500;700;800&family=Unbounded:wght@600;700&display=swap">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root, :root[data-tema="mor"] {
+      --zemin: #f6f1fc; --kutu: #ede4f8; --cizgi: #cdb8e8;
+      --vurgu: #8e5cc4; --orta: #5b2a86; --koyu: #2e1248; --kart: #ffffff;
+    }
+    :root[data-tema="yesil"] {
+      --zemin: #f0f8f2; --kutu: #ddf0e2; --cizgi: #b5d9bf;
+      --vurgu: #4caf6e; --orta: #1f6b3a; --koyu: #10391f; --kart: #ffffff;
+    }
+    :root[data-tema="sari"] {
+      --zemin: #fffbea; --kutu: #fdf0bd; --cizgi: #e9d27a;
+      --vurgu: #e0b100; --orta: #7a5c00; --koyu: #4a3800; --kart: #ffffff;
+    }
+    :root[data-tema="kor"] {
+      --zemin: #fff3ee; --kutu: #fde0d3; --cizgi: #f2b49c;
+      --vurgu: #e8590c; --orta: #a3290f; --koyu: #4a1208; --kart: #ffffff;
+    }
+    :root[data-tema="mavi"] {
+      --zemin: #eff6fd; --kutu: #dbeafa; --cizgi: #b0cdee;
+      --vurgu: #3b82d6; --orta: #1c5396; --koyu: #0d2c54; --kart: #ffffff;
+    }
+    :root[data-tema="sb"] {
+      --zemin: #f8f9fa; --kutu: #ececec; --cizgi: #c4c4c4;
+      --vurgu: #555555; --orta: #222222; --koyu: #000000; --kart: #ffffff;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--zemin); color: var(--koyu); min-height: 100vh; overflow-x: hidden;
+    }
+    .font-baslik { font-family: 'Merriweather', Georgia, serif; }
+    .font-sayi { font-family: 'Unbounded', Verdana, sans-serif; }
+    .bg-zemin { background-color: var(--zemin); } .bg-kutu { background-color: var(--kutu); }
+    .bg-vurgu { background-color: var(--vurgu); } .bg-orta { background-color: var(--orta); }
+    .bg-koyu { background-color: var(--koyu); } .bg-kart { background-color: var(--kart); }
+    .text-koyu { color: var(--koyu); } .text-orta { color: var(--orta); }
+    .text-vurgu { color: var(--vurgu); } .text-zemin { color: var(--zemin); }
+    .border-cizgi { border-color: var(--cizgi); } .border-vurgu { border-color: var(--vurgu); }
+
+    .sayfa { display: none; animation: fadeIn 0.2s ease; }
+    .sayfa.goster { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    select, input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="url"] {
+      width: 100%; padding: 0.65rem 0.85rem; border-radius: 0.75rem; border: 2px solid var(--cizgi);
+      background: #fff; color: var(--koyu); font-weight: 700; outline: none;
+    }
+    select:focus, input:focus { border-color: var(--vurgu); }
+    input[type="checkbox"] { width: 1.1rem; height: 1.1rem; accent-color: var(--orta); cursor: pointer; }
+
+    details summary { list-style: none; cursor: pointer; }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] summary .ok-ikon { transform: rotate(180deg); }
+    .ok-ikon { transition: transform 0.2s ease; }
+
+    .alt-btn.aktif { color: var(--koyu); background-color: var(--kutu); transform: translateY(-2px); }
+    .yan-btn.aktif { background-color: var(--zemin); color: var(--koyu); border-left: 5px solid var(--vurgu); }
+    .tema-btn { width: 26px; height: 26px; border-radius: 9999px; border: 2px solid rgba(255,255,255,0.85); box-shadow: 0 0 0 1px var(--cizgi); cursor: pointer; flex-shrink: 0; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: var(--cizgi); border-radius: 10px; }
+
+    @media print {
+      aside, header, nav, footer, #yukle-modal, #diyalog-modal, .no-print { display: none !important; }
+      main { padding: 0 !important; max-width: 100% !important; }
+    }
+  </style>
+</head>
+<body class="md:flex">
+
+  <!-- MASAÜSTÜ SOL MENÜ -->
+  <aside class="hidden md:flex flex-col w-64 shrink-0 bg-koyu text-zemin p-5 sticky top-0 h-screen overflow-y-auto border-r-8 border-vurgu shadow-xl">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-11 h-11 rounded-2xl bg-vurgu flex items-center justify-center shadow-md shrink-0">
+        <span class="font-sayi text-white text-lg">Z</span>
+      </div>
+      <div>
+        <h2 class="font-sayi text-base leading-tight">ZYVENİS YKS</h2>
+        <span class="text-xs opacity-75">Çalışma & Takip</span>
+      </div>
+    </div>
+
+    <nav class="flex flex-col gap-1 flex-1">
+      <button id="yan-0" onclick="git(0)" class="yan-btn aktif flex items-center gap-3 px-4 py-2.5 rounded-xl text-left font-bold transition hover:bg-white/10"><span>🚀</span> Ana Ekran</button>
+      <button id="yan-1" onclick="git(1)" class="yan-btn flex items-center gap-3 px-4 py-2.5 rounded-xl text-left font-bold transition hover:bg-white/10"><span>⏳</span> Geri Sayım</button>
+      <button id="yan-2" onclick="git(2)" class="yan-btn flex items-center gap-3 px-4 py-2.5 rounded-xl text-left font-bold transition hover:bg-white/10"><span>📚</span> Program Oluştur</button>
+      <button id="yan-4" onclick="git(4)" class="yan-btn flex items-center gap-3 px-4 py-2.5 rounded-xl text-left font-bold transition hover:bg-white/10"><span>✅</span> Konularım</button>
+      <button id="yan-7" onclick="git(7)" class="yan-btn flex items-center gap-3 px-4 py-2.5 rounded-xl text-left font-bold transition hover:bg-white/10"><span>🧩</span> Haftalık Bulmaca</button>
+      <button id="yan-5" onclick="git(5)" class="yan-btn flex items-center gap-3 px-4 py-2.5 rounded-xl text-left font-bold transition hover:bg-white/10"><span>🏆</span> Puan & Kronometre</button>
+      <button id="yan-6" onclick="git(6)" class="yan-btn flex items-center gap-3 px-4 py-2.5 rounded-xl text-left font-bold transition hover:bg-white/10"><span>💬</span> Sohbet</button>
+      <button id="yan-3" onclick="git(3)" class="yan-btn flex items-center gap-3 px-4 py-2.5 rounded-xl text-left font-bold transition hover:bg-white/10"><span>👤</span> Hesabım</button>
+    </nav>
+
+    <button onclick="modalAc(true)" class="mb-3 w-full flex items-center justify-center gap-2 bg-vurgu hover:brightness-110 text-white font-bold py-2.5 px-3 rounded-xl text-sm shadow transition">📲 Uygulama Olarak Yükle</button>
+
+    <div class="border-t border-white/15 pt-3 mb-3">
+      <div class="text-xs font-bold opacity-80 mb-2">🎨 Renk Teması</div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button class="tema-btn" style="background:#8e5cc4" onclick="tema('mor')"></button>
+        <button class="tema-btn" style="background:#4caf6e" onclick="tema('yesil')"></button>
+        <button class="tema-btn" style="background:#e0b100" onclick="tema('sari')"></button>
+        <button class="tema-btn" style="background:#e8590c" onclick="tema('kor')"></button>
+        <button class="tema-btn" style="background:#3b82d6" onclick="tema('mavi')"></button>
+        <button class="tema-btn" style="background:linear-gradient(90deg,#000 50%,#fff 50%)" onclick="tema('sb')"></button>
+      </div>
+    </div>
+
+    <div id="kim-masaustu" class="text-xs font-bold bg-white/10 rounded-xl px-3 py-2.5 break-words">Giriş yapılmadı</div>
+  </aside>
+
+  <!-- SAĞ ALAN -->
+  <div class="flex-1 flex flex-col min-w-0 pb-24 md:pb-0">
+    <header class="md:hidden sticky top-0 z-30 bg-koyu text-zemin px-4 py-3 flex items-center justify-between shadow-md border-b-4 border-vurgu">
+      <button onclick="git(0)" class="flex items-center gap-2.5 text-left">
+        <div class="w-9 h-9 rounded-xl bg-vurgu flex items-center justify-center shadow"><span class="font-sayi text-white text-sm">Z</span></div>
+        <div>
+          <div class="font-sayi text-sm leading-none">ZYVENİS YKS</div>
+          <div id="kim-mobil" class="text-[11px] opacity-80 mt-0.5 truncate max-w-[160px]">Giriş yapılmadı</div>
+        </div>
+      </button>
+      <div class="flex items-center gap-2">
+        <button onclick="$('tema-mobil').classList.toggle('hidden')" class="bg-vurgu text-white text-xs font-bold px-3 py-2 rounded-xl shadow" aria-label="Renk değiştir">🎨 Renk</button>
+        <button onclick="modalAc(true)" class="bg-vurgu text-white text-xs font-bold px-3 py-2 rounded-xl shadow">📲 Yükle</button>
+      </div>
+    </header>
+
+    <div id="tema-mobil" class="hidden md:hidden bg-kutu border-b border-cizgi px-4 py-3 flex items-center justify-center gap-4"><button type="button" class="tema-btn" style="background:#8e5cc4" title="Mor" aria-label="Mor tema" onclick="tema('mor')"></button><button type="button" class="tema-btn" style="background:#4caf6e" title="Yeşil" aria-label="Yeşil tema" onclick="tema('yesil')"></button><button type="button" class="tema-btn" style="background:#e0b100" title="Sarı" aria-label="Sarı tema" onclick="tema('sari')"></button><button type="button" class="tema-btn" style="background:#e8590c" title="Kor" aria-label="Kor tema" onclick="tema('kor')"></button><button type="button" class="tema-btn" style="background:#3b82d6" title="Mavi" aria-label="Mavi tema" onclick="tema('mavi')"></button><button type="button" class="tema-btn" style="background:linear-gradient(90deg,#000 50%,#fff 50%)" title="Siyah beyaz" aria-label="Siyah beyaz tema" onclick="tema('sb')"></button></div>
+
+    <main class="flex-1 p-4 md:p-8 max-w-5xl w-full mx-auto">
+      <!-- 0: ANA EKRAN -->
+      <section id="s0" class="sayfa goster">
+        <div class="bg-koyu text-zemin rounded-3xl p-6 md:p-8 shadow-lg relative overflow-hidden mb-6 border-b-8 border-vurgu">
+          <div class="relative z-10">
+            <span class="inline-block bg-vurgu text-white text-xs font-bold px-3 py-1 rounded-full mb-3">🚀 Hızlı Başlat</span>
+            <h1 class="font-baslik text-2xl md:text-3xl mb-2">Hoş geldin<span id="ana-selam"></span>!</h1>
+            <p class="text-sm md:text-base opacity-85 max-w-xl">Kişisel programın, TYT/AYT dağılım tablon, haftalık 100 puanlık bulmacaların, ortak puan tablon ve sohbetin tek yerde.</p>
+            <div class="flex flex-wrap gap-3 mt-5">
+              <div class="bg-white/10 rounded-2xl px-4 py-2.5"><div class="text-[11px] opacity-75">TYT’ye Kalan</div><div id="mini-tyt" class="font-sayi text-sm md:text-base mt-0.5">-- gün</div></div>
+              <div class="bg-white/10 rounded-2xl px-4 py-2.5"><div class="text-[11px] opacity-75">Toplam Puanın</div><div id="mini-puan" class="font-sayi text-sm md:text-base mt-0.5">0</div></div>
+              <div class="bg-white/10 rounded-2xl px-4 py-2.5"><div class="text-[11px] opacity-75">Bugünkü Konu</div><div id="mini-sinir" class="font-sayi text-sm md:text-base mt-0.5">0/12</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
+          <button onclick="git(1)" class="bg-kart border-2 border-cizgi hover:border-vurgu rounded-2xl p-4 text-left shadow-sm">
+            <div class="text-2xl mb-2">⏳</div><div class="font-extrabold">Geri Sayım</div><div class="text-xs text-orta">TYT · AYT · MSÜ</div>
+          </button>
+          <button onclick="git(2)" class="bg-kart border-2 border-cizgi hover:border-vurgu rounded-2xl p-4 text-left shadow-sm">
+            <div class="text-2xl mb-2">📚</div><div class="font-extrabold">Kişisel Program</div><div class="text-xs text-orta">Plan + EA/TYT/AYT tablosu</div>
+          </button>
+          <button onclick="git(7)" class="bg-kart border-2 border-cizgi hover:border-vurgu rounded-2xl p-4 text-left shadow-sm">
+            <div class="text-2xl mb-2">🧩</div><div class="font-extrabold">Haftalık Bulmaca</div><div class="text-xs text-orta">5 zor soru · +100 puan</div>
+          </button>
+          <button onclick="git(4)" class="bg-kart border-2 border-cizgi hover:border-vurgu rounded-2xl p-4 text-left shadow-sm">
+            <div class="text-2xl mb-2">✅</div><div class="font-extrabold">Alt Konular</div><div class="text-xs text-orta">Dallanmış konu takibi</div>
+          </button>
+          <button onclick="git(5)" class="bg-kart border-2 border-cizgi hover:border-vurgu rounded-2xl p-4 text-left shadow-sm">
+            <div class="text-2xl mb-2">🏆</div><div class="font-extrabold">Ortak Sıralama</div><div class="text-xs text-orta">Puan tablosu & kronometre</div>
+          </button>
+          <button onclick="git(6)" class="bg-kart border-2 border-cizgi hover:border-vurgu rounded-2xl p-4 text-left shadow-sm">
+            <div class="text-2xl mb-2">💬</div><div class="font-extrabold">Sohbet Odası</div><div class="text-xs text-orta">Profil fotolu öğrenci sohbeti</div>
+          </button>
+          <button onclick="git(3)" class="bg-kart border-2 border-cizgi hover:border-vurgu rounded-2xl p-4 text-left shadow-sm">
+            <div class="text-2xl mb-2">👤</div><div class="font-extrabold">Hesabım & Profil</div><div class="text-xs text-orta">Fotoğraf & admin paneli</div>
+          </button>
+        </div>
+
+        <div class="mt-4 bg-kutu border border-cizgi rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-sm font-extrabold">🎨 Renk Teması</div>
+          <div class="flex items-center gap-3"><button type="button" class="tema-btn" style="background:#8e5cc4" title="Mor" aria-label="Mor tema" onclick="tema('mor')"></button><button type="button" class="tema-btn" style="background:#4caf6e" title="Yeşil" aria-label="Yeşil tema" onclick="tema('yesil')"></button><button type="button" class="tema-btn" style="background:#e0b100" title="Sarı" aria-label="Sarı tema" onclick="tema('sari')"></button><button type="button" class="tema-btn" style="background:#e8590c" title="Kor" aria-label="Kor tema" onclick="tema('kor')"></button><button type="button" class="tema-btn" style="background:#3b82d6" title="Mavi" aria-label="Mavi tema" onclick="tema('mavi')"></button><button type="button" class="tema-btn" style="background:linear-gradient(90deg,#000 50%,#fff 50%)" title="Siyah beyaz" aria-label="Siyah beyaz tema" onclick="tema('sb')"></button></div>
+        </div>
+        <div class="mt-3 bg-kutu border border-cizgi rounded-2xl p-4 text-sm font-bold">
+          🆘 <b>Destek</b> · Instagram: <a href="https://www.instagram.com/nefept/" target="_blank" rel="noopener noreferrer" class="underline">nefept</a>
+        </div>
+      </section>
+
+      <!-- 1: SAYAÇLAR -->
+      <section id="s1" class="sayfa">
+        <h1 class="font-baslik text-2xl md:text-3xl border-b-4 border-vurgu inline-block pb-1 mb-5">YKS & MSÜ Geri Sayım</h1>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-kutu border border-cizgi border-t-4 border-t-koyu rounded-2xl p-5"><div class="text-xs font-extrabold text-orta">TYT</div><div class="text-sm font-bold mt-1">19 Haziran 2027, 10:15</div><div id="yks" class="font-sayi text-xl mt-4">...</div></div>
+          <div class="bg-kutu border border-cizgi border-t-4 border-t-koyu rounded-2xl p-5"><div class="text-xs font-extrabold text-orta">AYT</div><div class="text-sm font-bold mt-1">20 Haziran 2027, 10:15</div><div id="ayt" class="font-sayi text-xl mt-4">...</div></div>
+          <div class="bg-kutu border border-cizgi border-t-4 border-t-koyu rounded-2xl p-5"><div class="text-xs font-extrabold text-orta">MSÜ</div><div class="text-sm font-bold mt-1">20 Mart 2027, 10:15</div><div id="msu" class="font-sayi text-xl mt-4">...</div></div>
+        </div>
+      </section>
+
+      <!-- 2: DETAYLI KİŞİSEL PROGRAM + DAĞILIM TABLOSU -->
+      <section id="s2" class="sayfa">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <h1 class="font-baslik text-2xl md:text-3xl border-b-4 border-vurgu inline-block pb-1">Kişisel Çalışma Programı</h1>
+          <div class="flex gap-2 no-print">
+            <button onclick="programKaydet()" class="bg-vurgu text-white font-bold px-3.5 py-2 rounded-xl text-xs">💾 Kaydet</button>
+            <button onclick="programIndir()" class="bg-kutu border border-cizgi text-koyu font-bold px-3.5 py-2 rounded-xl text-xs">⬇️ JSON</button>
+            <button onclick="window.print()" class="bg-koyu text-white font-bold px-3.5 py-2 rounded-xl text-xs">🖨️ Yazdır</button>
+          </div>
+        </div>
+
+        <div class="bg-kutu border border-cizgi border-t-4 border-t-koyu rounded-2xl p-5 shadow-sm mb-5 no-print">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-4">
+            <div><label class="block text-xs font-extrabold text-orta mb-1">Alan</label><select id="alan" onchange="dersleriKur()"><option value="say">Sayısal</option><option value="ea" selected>Eşit ağırlık</option><option value="soz">Sözel</option></select></div>
+            <div><label class="block text-xs font-extrabold text-orta mb-1">Sınav</label><select id="sinav" onchange="dersleriKur()"><option value="ikisi">TYT + AYT</option><option value="TYT">Sadece TYT</option><option value="AYT">Sadece AYT</option></select></div>
+            <div><label class="block text-xs font-extrabold text-orta mb-1">Günlük Blok</label><select id="saat"></select></div>
+            <div><label class="block text-xs font-extrabold text-orta mb-1">Blok / Mola</label><select id="blokTip"><option value="50+10">50 dk + 10 dk</option><option value="40+10">40 dk + 10 dk</option><option value="60+15">60 dk + 15 dk</option></select></div>
+            <div><label class="block text-xs font-extrabold text-orta mb-1">Seviye</label><select id="seviye"><option value="hepsi">Hepsi</option><option value="kolay">Kolay</option><option value="orta">Orta</option><option value="zor">Zor</option></select></div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div>
+              <div class="text-xs font-extrabold text-orta mb-2">Dersler</div>
+              <div id="dersler" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div>
+              <div class="text-xs font-extrabold text-orta mb-2">Tatil / Dinlenme Günleri</div>
+              <div id="tatilGunleri" class="flex flex-wrap gap-1.5">
+                <label class="px-2.5 py-1 rounded-full bg-kart border border-cizgi text-xs font-bold"><input type="checkbox" value="1"> Pzt</label>
+                <label class="px-2.5 py-1 rounded-full bg-kart border border-cizgi text-xs font-bold"><input type="checkbox" value="2"> Sal</label>
+                <label class="px-2.5 py-1 rounded-full bg-kart border border-cizgi text-xs font-bold"><input type="checkbox" value="3"> Çar</label>
+                <label class="px-2.5 py-1 rounded-full bg-kart border border-cizgi text-xs font-bold"><input type="checkbox" value="4"> Per</label>
+                <label class="px-2.5 py-1 rounded-full bg-kart border border-cizgi text-xs font-bold"><input type="checkbox" value="5"> Cum</label>
+                <label class="px-2.5 py-1 rounded-full bg-kart border border-cizgi text-xs font-bold"><input type="checkbox" value="6"> Cmt</label>
+                <label class="px-2.5 py-1 rounded-full bg-kart border border-cizgi text-xs font-bold"><input type="checkbox" value="0" checked> Paz</label>
+              </div>
+              <div class="mt-2 flex flex-wrap gap-3 text-xs font-bold">
+                <label class="inline-flex items-center gap-1.5"><input id="zayifOncelik" type="checkbox" checked> Bitmemiş/zayıf konulara öncelik</label>
+                <label class="inline-flex items-center gap-1.5"><input id="denemeEkle" type="checkbox" checked> Haftalık deneme & analiz bloğu</label>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="ciz()" class="bg-koyu hover:opacity-90 text-white font-bold px-6 py-3 rounded-xl shadow">Kişisel Programı Oluştur</button>
+        </div>
+
+        <!-- TYT & AYT EA KONU DAĞILIM TABLOSU -->
+        <div class="bg-kutu border border-cizgi border-t-4 border-t-koyu rounded-2xl p-5 shadow-sm mb-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="font-baslik text-lg">📊 TYT & AYT (EA) Konu / Soru Dağılım Tablosu</h2>
+            <span class="text-xs font-bold text-orta">ÖSYM ortalama soru ağırlıklarına göre</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs md:text-sm font-bold bg-kart rounded-xl overflow-hidden">
+              <thead>
+                <tr class="bg-koyu text-white">
+                  <th class="p-3">Sınav / Ders</th>
+                  <th class="p-3">Soru</th>
+                  <th class="p-3">En Çok Çıkan Konular</th>
+                  <th class="p-3">Öneri</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-cizgi">
+                <tr><td class="p-3">TYT Türkçe</td><td class="p-3 font-sayi">40</td><td class="p-3">Paragraf (~24), Anlam (~6), Dil Bilgisi & Yazım-Noktalama (~10)</td><td class="p-3 text-orta">Her gün 25 paragraf</td></tr>
+                <tr><td class="p-3">TYT Matematik</td><td class="p-3 font-sayi">30</td><td class="p-3">Problemler (~12), Temel Kavramlar/Sayılar (~8), Üslü-Köklü (~4)</td><td class="p-3 text-orta">Günlük problem rutini</td></tr>
+                <tr><td class="p-3">TYT Geometri</td><td class="p-3 font-sayi">10</td><td class="p-3">Üçgenler (~5), Çokgenler-Dörtgenler (~2), Katı Cisim (~2)</td><td class="p-3 text-orta">Üçgen temeli şart</td></tr>
+                <tr><td class="p-3">TYT Sosyal</td><td class="p-3 font-sayi">20</td><td class="p-3">Tarih (5), Coğrafya (5), Felsefe (5), Din (5)</td><td class="p-3 text-orta">Kısa not + deneme</td></tr>
+                <tr><td class="p-3">TYT Fen</td><td class="p-3 font-sayi">20</td><td class="p-3">Fizik (7), Kimya (7), Biyoloji (6)</td><td class="p-3 text-orta">Yüksek getirili özet</td></tr>
+                <tr class="bg-kutu/50"><td class="p-3">AYT EA Matematik</td><td class="p-3 font-sayi">30</td><td class="p-3">Türev-İntegral-Limit (~10), Fonksiyon-Polinom-Parabol (~7), Trigonometri (~4), Logaritma-Diziler (~4)</td><td class="p-3 text-orta">EA sıralama belirleyicisi</td></tr>
+                <tr class="bg-kutu/50"><td class="p-3">AYT EA Geometri</td><td class="p-3 font-sayi">10</td><td class="p-3">Analitik Geometri (~4), Çember-Daire (~3), Üçgen/Çokgen (~3)</td><td class="p-3 text-orta">Analitik ağırlıklı çalış</td></tr>
+                <tr class="bg-kutu/50"><td class="p-3">AYT Edebiyat</td><td class="p-3 font-sayi">24</td><td class="p-3">Cumhuriyet (~6), Divan (~5), Şiir Bilgisi (~4), Tanzimat-Servet-i Fünun (~5)</td><td class="p-3 text-orta">Eser-yazar kartları</td></tr>
+                <tr class="bg-kutu/50"><td class="p-3">AYT Tarih-1</td><td class="p-3 font-sayi">10</td><td class="p-3">Osmanlı (~4), İnkılap (~3), İlk/Orta Çağ (~3)</td><td class="p-3 text-orta">Kronoloji & kavram</td></tr>
+                <tr class="bg-kutu/50"><td class="p-3">AYT Coğrafya-1</td><td class="p-3 font-sayi">6</td><td class="p-3">Ekosistem-Biyoçeşitlilik (~2), Türkiye Ekonomisi (~2), Beşeri (~2)</td><td class="p-3 text-orta">Harita destekli tekrar</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="gov"></div>
+      </section>
+
+      <!-- 4: DALLANMIŞ KONULAR -->
+      <section id="s4" class="sayfa">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h1 class="font-baslik text-2xl md:text-3xl border-b-4 border-vurgu inline-block pb-1">Konularım (Alt Dallar)</h1>
+          <div class="flex gap-2">
+            <select id="konuDersFiltre" onchange="goster()" class="!w-auto !py-2 text-sm"><option value="hepsi">Tüm Dersler</option></select>
+            <input id="konuAra" oninput="goster()" type="text" placeholder="Alt konu ara..." class="!w-44 !py-2 text-sm">
+          </div>
+        </div>
+        <div class="uyari text-sm font-bold text-orta mb-2"></div>
+        <div id="sinir-kutu" class="hidden bg-kutu border border-cizgi rounded-2xl p-4 mb-4">
+          <div class="flex items-center justify-between text-sm font-extrabold mb-2">
+            <span id="sinir"></span><span id="sinir-yuzde" class="font-sayi text-xs text-orta"></span>
+          </div>
+          <div class="w-full h-3 bg-white rounded-full overflow-hidden border border-cizgi">
+            <div id="sinir-bar" class="h-full bg-vurgu transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+        <div id="konuliste" class="space-y-4"></div>
+      </section>
+
+      <!-- 7: HAFTALIK 5 ZOR BULMACA (+100 PUAN) -->
+      <section id="s7" class="sayfa">
+        <h1 class="font-baslik text-2xl md:text-3xl border-b-4 border-vurgu inline-block pb-1 mb-2">🧩 Haftalık Zor Bulmaca (5 Soru)</h1>
+        <p class="text-sm font-bold text-orta mb-4">Her doğru cevap <b>+100 puan</b> kazandırır. Her soru hesap başına 1 kez puanlanır.</p>
+        <div class="uyari text-sm font-bold text-orta mb-3"></div>
+        <div id="bulmacaListe" class="space-y-4"></div>
+      </section>
+
+      <!-- 5: PUAN & KRONOMETRE -->
+      <section id="s5" class="sayfa">
+        <h1 class="font-baslik text-2xl md:text-3xl border-b-4 border-vurgu inline-block pb-1 mb-4">Puan & Kronometre</h1>
+        <div class="uyari text-sm font-bold text-orta mb-3"></div>
+        <div id="puanalan" class="space-y-4">
+          <div class="bg-kutu border border-cizgi border-t-4 border-t-koyu rounded-2xl p-6 shadow-sm">
+            <div class="text-sm font-extrabold text-orta">Toplam Puanın</div>
+            <div id="puanim" class="font-sayi text-4xl my-2">0</div>
+            <div class="flex gap-2.5 max-w-sm my-5">
+              <div class="flex-1 bg-koyu text-white rounded-2xl py-4 text-center"><b id="ksa" class="block font-sayi text-2xl">00</b><span class="text-[11px] opacity-75">saat</span></div>
+              <div class="flex-1 bg-koyu text-white rounded-2xl py-4 text-center"><b id="kdk" class="block font-sayi text-2xl">00</b><span class="text-[11px] opacity-75">dakika</span></div>
+              <div class="flex-1 bg-koyu text-white rounded-2xl py-4 text-center"><b id="ksn" class="block font-sayi text-2xl">00</b><span class="text-[11px] opacity-75">saniye</span></div>
+            </div>
+            <div id="calisma" class="text-sm font-bold text-orta mb-3 min-h-[1.25rem]"></div>
+            <button id="calis" onclick="calis()" class="bg-koyu text-white font-bold px-6 py-3 rounded-xl shadow">Çalışmaya Başla</button>
+          </div>
+
+          <div class="bg-kutu border border-cizgi border-t-4 border-t-koyu rounded-2xl p-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="font-baslik text-lg">Ortak Puan Tablosu</h3>
+              <button onclick="senkronizeEt()" class="bg-vurgu text-white font-bold px-3.5 py-1.5 rounded-xl text-xs">🔄 Şimdi Yenile</button>
+            </div>
+            <div id="tablonot" class="text-xs font-bold text-orta mb-3"></div>
+            <ol id="tablo" class="space-y-2 font-bold text-koyu"></ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6: SOHBET ODASI -->
+      <section id="s6" class="sayfa">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h1 class="font-baslik text-2xl md:text-3xl border-b-4 border-vurgu inline-block pb-1">Öğrenci Sohbeti</h1>
+          <div class="flex gap-1.5 flex-wrap">
+            <button onclick="odaSec('Genel')" data-oda="Genel" class="oda-btn bg-koyu text-white px-3 py-1.5 rounded-xl text-xs font-bold">Genel</button>
+            <button onclick="odaSec('TYT')" data-oda="TYT" class="oda-btn bg-kutu border border-cizgi px-3 py-1.5 rounded-xl text-xs font-bold">TYT</button>
+            <button onclick="odaSec('AYT')" data-oda="AYT" class="oda-btn bg-kutu border border-cizgi px-3 py-1.5 rounded-xl text-xs font-bold">AYT</button>
+            <button onclick="odaSec('Odak')" data-oda="Odak" class="oda-btn bg-kutu border border-cizgi px-3 py-1.5 rounded-xl text-xs font-bold">Odak/Pomodoro</button>
+          </div>
+        </div>
+
+        <div class="bg-kutu border border-cizgi border-t-4 border-t-koyu rounded-2xl p-4 shadow-sm space-y-3">
+          <div id="sohbetKutusu" class="bg-kart border border-cizgi rounded-2xl p-4 h-96 overflow-y-auto space-y-2.5"></div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="durumPaylas()" class="bg-kutu border border-cizgi text-orta font-bold px-3 py-1.5 rounded-xl text-xs">⚡ Çalışma Durumumu Paylaş</button>
+            <button onclick="sohbetTemizleYerel()" class="bg-kart border border-cizgi text-xs font-bold px-3 py-1.5 rounded-xl">Yerel Geçmişi Temizle</button>
+            <button id="odaTemizle" onclick="odayiTemizle()" class="hidden bg-[#b42318] text-white font-bold px-3 py-1.5 rounded-xl text-xs">🛡️ Odayı temizle (herkes için)</button>
+          </div>
+          <form onsubmit="mesajGonder(event)" class="flex gap-2">
+            <input id="sohbetGirdi" type="text" maxlength="280" placeholder="Hedefin, netin veya soru hakkında yaz..." autocomplete="off">
+            <button type="submit" class="bg-koyu text-white font-bold px-5 rounded-xl shrink-0">Gönder</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 3: HESABIM, PROFİL FOTO & ADMIN -->
+      <section id="s3" class="sayfa">
+        <h1 class="font-baslik text-2xl md:text-3xl border-b-4 border-vurgu inline-block pb-1 mb-5">Hesabım</h1>
+        <div class="bg-kutu border border-cizgi border-t-4 border-t-koyu rounded-2xl p-6 shadow-sm max-w-xl space-y-5">
+          <div id="form" class="space-y-3">
+            <div><label class="block text-xs font-extrabold text-orta mb-1">Adın veya takma adın</label><input id="ad" type="text" maxlength="20" placeholder="Örn: Ahmet"></div>
+            <div><label class="block text-xs font-extrabold text-orta mb-1">E-posta</label><input id="eposta" type="email" placeholder="ornek@mail.com"></div>
+            <div><label class="block text-xs font-extrabold text-orta mb-1">Şifre (en az 6 karakter)</label><input id="sifre" type="password" placeholder="••••••"></div>
+            <details class="bg-kart border border-cizgi rounded-xl p-3 text-xs font-bold">
+              <summary class="font-extrabold underline">📄 Kullanıcı Sözleşmesini oku</summary>
+              <ul class="list-disc pl-5 mt-2 space-y-1"><li>Siteyi ders çalışma amacıyla ve saygılı biçimde kullanırım.</li><li>Hakaret, zorbalık, reklam ve uygunsuz içerik paylaşmam.</li><li>Sohbette telefon, adres, okul gibi kişisel bilgilerimi paylaşmam.</li><li>Puan sistemini hileyle kullanmam.</li><li>Takma adımın, profil fotoğrafımın, puanımın ve mesajlarımın diğer kullanıcılara görüneceğini; e-postamdan türetilen bir kayıt anahtarının da sunucuda tutulduğunu biliyorum.</li><li>Bir mesaj raporlandığında mesaj ve ilgili adların yöneticiye e-posta servisi (FormSubmit) üzerinden iletileceğini biliyorum.</li><li>Kurallara uymazsam mesajlarım silinebilir.</li><li>18 yaşından küçüksem siteyi ailemin bilgisi dahilinde kullanırım.</li></ul>
+            </details>
+            <label class="flex items-start gap-2 text-xs font-bold"><input id="sozlesme" type="checkbox" class="shrink-0"> Kullanıcı Sözleşmesini okudum ve kabul ediyorum (kayıt için).</label>
+            <div class="flex gap-2 pt-2">
+              <button onclick="giris()" class="bg-koyu text-white font-bold px-5 py-3 rounded-xl">Giriş Yap</button>
+              <button onclick="kayit()" class="bg-orta text-white font-bold px-5 py-3 rounded-xl">Kayıt Ol</button>
+            </div>
+          </div>
+
+          <div id="profil" class="hidden space-y-4">
+            <div class="bg-kart border border-cizgi rounded-2xl p-4 flex items-center gap-4">
+              <img id="profilFotoOnizleme" src="" alt="Profil" class="w-16 h-16 rounded-full object-cover border-2 border-vurgu shrink-0 bg-kutu">
+              <div class="min-w-0">
+                <div id="selam" class="font-baslik text-xl truncate"></div>
+                <p class="text-xs font-bold text-orta mt-1 break-all">📧 <span id="pposta"></span><br>📅 <span id="psure"></span></p>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="font-extrabold text-sm">🖼️ Profil Fotoğrafı</h3>
+              <input id="fotoInput" type="file" accept="image/*" onchange="fotoYukle(event)" class="text-xs font-bold">
+              <button onclick="fotoKaldir()" class="bg-kart border border-cizgi text-xs font-bold px-3 py-1.5 rounded-xl">Fotoğrafı Kaldır</button>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="font-extrabold text-sm">✏️ İsmini değiştir (7 günde 1)</h3>
+              <input id="yeniad" type="text" maxlength="20" placeholder="Yeni isim">
+              <button onclick="adDegistir()" class="bg-koyu text-white font-bold px-4 py-2 rounded-xl text-xs">İsmi Değiştir</button>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="font-extrabold text-sm">🔒 Şifreni değiştir (7 günde 1)</h3>
+              <input id="eskisifre" type="password" placeholder="Mevcut şifre">
+              <input id="yenisifre" type="password" placeholder="Yeni şifre">
+              <button onclick="sifreDegistir()" class="bg-koyu text-white font-bold px-4 py-2 rounded-xl text-xs">Şifreyi Değiştir</button>
+            </div>
+
+            <div id="pmesaj" class="text-sm font-extrabold text-orta"></div>
+
+            <div id="adminPanel" class="hidden bg-kart border-2 border-vurgu rounded-2xl p-4 space-y-3">
+              <h3 class="font-baslik text-base">🛡️ Yönetici Paneli (Puan Ekle / Çıkar)</h3>
+              <div id="adminFirebase" class="hidden"><label class="block text-xs font-extrabold text-orta mb-1">Firebase yönetici şifresi (mesaj silmek için)</label><input id="adminSifre" type="password" autocomplete="off"></div>
+              <p class="text-xs font-bold text-orta">Mesaj silmek için Sohbet sekmesine git: her mesajda “Sil”, odanın altında “Odayı temizle” görünür.</p>
+              <div id="adminListe" class="space-y-3"></div>
+            </div>
+
+            <div class="flex gap-2 pt-2 border-t border-cizgi">
+              <button onclick="hesabimiSil()" class="bg-[#b42318] text-white font-bold px-4 py-2.5 rounded-xl text-xs">Hesabımı Sil</button>
+              <button onclick="cikis()" class="bg-koyu text-white font-bold px-4 py-2.5 rounded-xl text-xs">Çıkış Yap</button>
+            </div>
+          </div>
+          <div id="mesaj" class="text-sm font-extrabold text-koyu"></div>
+          <div class="pt-3 border-t border-cizgi text-sm font-bold">🆘 <b>Destek</b> · Instagram: <a href="https://www.instagram.com/nefept/" target="_blank" rel="noopener noreferrer" class="underline">nefept</a></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="text-center py-6 px-4 bg-kutu border-t border-cizgi mt-8 text-sm">
+      <div class="font-baslik mb-1">Made by Zyvenis</div>
+      <div class="font-bold text-orta">Instagram: <a href="https://www.instagram.com/nefept/" target="_blank" class="underline">@nefept</a> · Mail: <a href="mailto:nefepolat@gmail.com" class="underline">nefepolat@gmail.com</a></div>
+    </footer>
+  </div>
+
+  <!-- MOBİL ALT NAV -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-kart/95 backdrop-blur border-t-2 border-cizgi px-1 py-1.5 flex items-center justify-around">
+    <button id="alt-0" onclick="git(0)" class="alt-btn aktif flex flex-col items-center py-1 px-1 rounded-xl text-[10px] font-extrabold text-orta"><span>🚀</span>Ana</button>
+    <button id="alt-1" onclick="git(1)" class="alt-btn flex flex-col items-center py-1 px-1 rounded-xl text-[10px] font-extrabold text-orta"><span>⏳</span>Sayaç</button>
+    <button id="alt-2" onclick="git(2)" class="alt-btn flex flex-col items-center py-1 px-1 rounded-xl text-[10px] font-extrabold text-orta"><span>📚</span>Plan</button>
+    <button id="alt-7" onclick="git(7)" class="alt-btn flex flex-col items-center py-1 px-1 rounded-xl text-[10px] font-extrabold text-orta"><span>🧩</span>Bulmaca</button>
+    <button id="alt-4" onclick="git(4)" class="alt-btn flex flex-col items-center py-1 px-1 rounded-xl text-[10px] font-extrabold text-orta"><span>✅</span>Konu</button>
+    <button id="alt-5" onclick="git(5)" class="alt-btn flex flex-col items-center py-1 px-1 rounded-xl text-[10px] font-extrabold text-orta"><span>🏆</span>Puan</button>
+    <button id="alt-6" onclick="git(6)" class="alt-btn flex flex-col items-center py-1 px-1 rounded-xl text-[10px] font-extrabold text-orta"><span>💬</span>Sohbet</button>
+    <button id="alt-3" onclick="git(3)" class="alt-btn flex flex-col items-center py-1 px-1 rounded-xl text-[10px] font-extrabold text-orta"><span>👤</span>Hesap</button>
+  </nav>
+
+  <!-- MODALLAR -->
+  <div id="yukle-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" onclick="if(event.target===this)modalAc(false)">
+    <div class="bg-kart border-2 border-cizgi rounded-3xl p-6 max-w-md w-full">
+      <h3 class="font-baslik text-lg mb-3">📲 ZYVENİS YKS’yi Yükle</h3>
+      <p class="text-sm font-bold text-orta">Tarayıcı menüsünden “Ana ekrana ekle” veya “Uygulamayı yükle” seçeneğini kullanabilirsin.</p>
+      <button onclick="modalAc(false)" class="mt-4 w-full bg-koyu text-white font-bold py-2.5 rounded-xl">Kapat</button>
+    </div>
+  </div>
+  <div id="diyalog-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-kart border-2 border-cizgi rounded-3xl p-6 max-w-sm w-full">
+      <p id="diyalog-metin" class="font-bold text-sm mb-5"></p>
+      <div class="flex justify-end gap-2">
+        <button id="diyalog-iptal" class="hidden bg-kutu px-4 py-2 rounded-xl text-sm font-bold">İptal</button>
+        <button id="diyalog-tamam" class="bg-koyu text-white px-5 py-2 rounded-xl text-sm font-bold">Tamam</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    // 🔥 PUAN TABLOSU & SOHBET ODASI FIREBASE BAĞLANTILARI
+    const DEFAULT_FIREBASE_URL = 'https://zyvenisyks-default-rtdb.europe-west1.firebasedatabase.app';
+    const CHAT_FIREBASE_URL = 'https://zyvenisyks-default-rtdb.europe-west1.firebasedatabase.app/puanlar';
+    const syncUrlAl = () => DEFAULT_FIREBASE_URL.replace(/\/+$/, '');
+    const sohbetUrlAl = () => CHAT_FIREBASE_URL.replace(/\/+$/, '');
+    const sohbetOdaYolu = oda => `${sohbetUrlAl()}/chat/${encodeURIComponent(oda)}.json`;
+
+    const kanal = ('BroadcastChannel' in window) ? new BroadcastChannel('zyvenis_yks_sync') : null;
+    const VARSAYILAN_FOTO = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="#8e5cc4"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-size="28" font-family="Arial">Z</text></svg>');
+
+    const temizle = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+    const fotoGuvenli = f => /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(f || '') ? f : VARSAYILAN_FOTO;
+
+    function bilgiGoster(m) {
+      $('diyalog-metin').textContent = m; $('diyalog-iptal').classList.add('hidden'); $('diyalog-modal').classList.remove('hidden');
+      return new Promise(r => { $('diyalog-tamam').onclick = () => { $('diyalog-modal').classList.add('hidden'); r(true); }; });
+    }
+    function onayIste(m) {
+      $('diyalog-metin').textContent = m; $('diyalog-iptal').classList.remove('hidden'); $('diyalog-modal').classList.remove('hidden');
+      return new Promise(r => {
+        $('diyalog-tamam').onclick = () => { $('diyalog-modal').classList.add('hidden'); r(true); };
+        $('diyalog-iptal').onclick = () => { $('diyalog-modal').classList.add('hidden'); r(false); };
+      });
+    }
+    function modalAc(d) { $('yukle-modal').classList.toggle('hidden', !d); }
+
+    const bulmacalar = [
+      { id:'b1', soru:'1. Bir saatte akrep ile yelkovan 24 saat içinde kaç kez üst üste gelir?', cevap:'22', ipucu:'12 saatte 11 kez.' },
+      { id:'b2', soru:'2. 100’e kadar (1 ve 100 dahil) kaç tane "9" rakamı yazılır?', cevap:'20', ipucu:'99 sayısında iki tane var.' },
+      { id:'b3', soru:'3. Bir salyangoz 10 metrelik kuyudan gündüz 3 m çıkıp gece 2 m kayıyor. Kaçıncı günün sonunda tepede olur?', cevap:'8', ipucu:'7. günün sonunda 7 m’de.' },
+      { id:'b4', soru:'4. 3³ + 4² − 5¹ × 2 işleminin sonucu kaçtır?', cevap:'33', ipucu:'Önce üs, sonra çarpma.' },
+      { id:'b5', soru:'5. Bir baba oğlundan 24 yaş büyüktür. 4 yıl sonra babanın yaşı oğlunun yaşının 3 katı olacağına göre, oğul bugün kaç yaşındadır?', cevap:'8', ipucu:'(x+4)*3 = x+28' }
+    ];
+
+    const tyt = [
+      ['Matematik','Temel kavramlar & tek-çift','kolay',2,'Sayılar'],
+      ['Matematik','Ardışık sayılar & basamak','kolay',2,'Sayılar'],
+      ['Matematik','Bölme-bölünebilme & EBOB-EKOK','orta',3,'Sayılar'],
+      ['Matematik','Üslü sayılar','kolay',2,'Üslü-Köklü'],
+      ['Matematik','Köklü sayılar','orta',2,'Üslü-Köklü'],
+      ['Matematik','Oran-orantı & denklem kurma','kolay',3,'Problemler'],
+      ['Matematik','Sayı-kesir & yaş problemleri','orta',4,'Problemler'],
+      ['Matematik','Yüzde-kâr-zarar & karışım','orta',4,'Problemler'],
+      ['Matematik','Hareket, işçi & grafik problemleri','zor',4,'Problemler'],
+      ['Matematik','Kümeler, mantık & fonksiyon giriş','orta',3,'Mantık-Fonksiyon'],
+      ['Türkçe','Sözcükte anlam & deyimler','kolay',2,'Anlam'],
+      ['Türkçe','Cümlede anlam & yorum','kolay',2,'Anlam'],
+      ['Türkçe','Paragrafta ana fikir & yardımcı fikir','orta',4,'Paragraf'],
+      ['Türkçe','Paragrafta yapı & paragraf taktikleri','orta',4,'Paragraf'],
+      ['Türkçe','Ses bilgisi & yazım-noktalama','kolay',3,'Dil Bilgisi'],
+      ['Türkçe','Sözcük türleri & cümlenin ögeleri','orta',4,'Dil Bilgisi'],
+      ['Geometri','Doğruda ve üçgende açılar','kolay',2,'Üçgenler'],
+      ['Geometri','Dik, ikizkenar, eşkenar & alan','orta',4,'Üçgenler'],
+      ['Geometri','Çokgenler & dörtgenler','orta',3,'Çokgenler'],
+      ['Fizik','Fizik bilimi & hareket','kolay',2,'Mekanik'],
+      ['Fizik','Kuvvet, enerji & basınç','orta',4,'Mekanik'],
+      ['Fizik','Elektrik, optik & dalgalar','orta',4,'Dalga-Elektrik'],
+      ['Kimya','Kimya bilimi & atom modelleri','kolay',2,'Temel'],
+      ['Kimya','Periyodik sistem & bağlar','kolay',2,'Temel'],
+      ['Kimya','Mol kavramı & kimyasal hesaplamalar','orta',4,'Hesaplama'],
+      ['Kimya','Karışımlar, asit-baz & kimya her yerde','orta',3,'Uygulama'],
+      ['Biyoloji','Canlıların ortak özellikleri & inorganik','kolay',2,'Hücre'],
+      ['Biyoloji','Hücre zarından madde geçişi & organeller','orta',3,'Hücre'],
+      ['Biyoloji','Mitoz-mayoz & kalıtım temelleri','orta',3,'Genetik'],
+      ['Tarih','İslamiyet öncesi Türk & İslam tarihi','kolay',2,'Eski Çağ'],
+      ['Tarih','Osmanlı kuruluş-yükselme & kültür','orta',3,'Osmanlı'],
+      ['Tarih','Kurtuluş Savaşı & Atatürk ilkeleri','orta',3,'İnkılap'],
+      ['Coğrafya','Harita, koordinat & iklim','kolay',2,'Fiziki'],
+      ['Coğrafya','Nüfus, göç & afetler','orta',3,'Beşeri'],
+      ['Felsefe','Felsefeye giriş & bilgi-bilim','kolay',2,'Temel'],
+      ['Din','İnanç, ibadet & ahlak','kolay',2,'Temel']
+    ];
+
+    const ayt = [
+      ['Matematik','Polinom, çarpanlara ayırma & 2. dereceden','kolay',3,'Cebir'],
+      ['Matematik','Parabol & eşitsizlikler','orta',3,'Cebir'],
+      ['Matematik','Fonksiyon uygulamaları & dönüşümler','orta',3,'Fonksiyon'],
+      ['Matematik','Trigonometri I (özdeşlik & formüller)','zor',4,'Trigonometri'],
+      ['Matematik','Trigonometri II (denklem & ters)','zor',3,'Trigonometri'],
+      ['Matematik','Logaritma & diziler','orta',4,'Diziler'],
+      ['Matematik','Limit & süreklilik','orta',3,'Analiz'],
+      ['Matematik','Türev alma & uygulama','zor',5,'Analiz'],
+      ['Matematik','Belirsiz-belirli integral & alan','zor',5,'Analiz'],
+      ['Geometri','Çember ve daire','orta',3,'Geometri'],
+      ['Geometri','Analitik geometri (doğru & çember)','zor',4,'Analitik'],
+      ['Fizik','Vektörler, bağıl hareket & Newton yasaları','orta',3,'Mekanik'],
+      ['Fizik','Atışlar, iş-enerji & itme-momentum','zor',4,'Mekanik'],
+      ['Fizik','Tork, denge & basit makineler','orta',3,'Mekanik'],
+      ['Fizik','Çembersel hareket & harmonik hareket','orta',3,'Mekanik'],
+      ['Fizik','Elektrik alanı, sığa & manyetizma','zor',4,'Elektrik'],
+      ['Fizik','İndüksiyon, alternatif akım & modern fizik','zor',4,'Modern'],
+      ['Kimya','Modern atom & gazlar','kolay',3,'Temel'],
+      ['Kimya','Sıvı çözeltiler & entalpi-hız','orta',3,'Enerji'],
+      ['Kimya','Kimyasal denge & asit-baz dengesi','zor',4,'Denge'],
+      ['Kimya','Elektrokimya','zor',4,'Elektro'],
+      ['Kimya','Organik kimya (hidrokarbon & fonksiyonel)','zor',5,'Organik'],
+      ['Biyoloji','Sinir & endokrin sistem','orta',3,'Sistemler'],
+      ['Biyoloji','Duyu, dolaşım, solunum & boşaltım','orta',4,'Sistemler'],
+      ['Biyoloji','Sindirim & üreme sistemi','orta',3,'Sistemler'],
+      ['Biyoloji','Genden proteine & fotosentez-solunum','zor',4,'Moleküler'],
+      ['Edebiyat','Şiir bilgisi, nazım biçimleri & sanatlar','kolay',2,'Şiir'],
+      ['Edebiyat','Divan edebiyatı','orta',3,'Tarihi'],
+      ['Edebiyat','Tanzimat, Servet-i Fünun & Fecr-i Âti','orta',3,'Tarihi'],
+      ['Edebiyat','Millî Edebiyat & Cumhuriyet dönemi','orta',4,'Cumhuriyet'],
+      ['Tarih','Osmanlı diplomasi & 20. yy dünyası','zor',4,'Yakın Çağ'],
+      ['Coğrafya','Biyoçeşitlilik, ekosistem & küresel sistem','orta',3,'Ekosistem'],
+      ['Felsefe','Mantık, psikoloji & sosyoloji','orta',3,'Grup'],
+      ['Din','AYT din kültürü kavram tekrarı','kolay',2,'Tekrar']
+    ];
+
+    const hocalar = {
+      'Edebiyat':['Rüştü Hoca','Benim Hocam'],'Felsefe':['Benim Hocam','Sosyal Hocam'],'Din':['Benim Hocam'],
+      'Matematik':['Rehber Matematik','Mert Hoca','Eyüp B.'],'Türkçe':['Rüştü Hoca','Önder Hoca'],
+      'Geometri':['Kenan Kara ile Geometri','Eyüp B.'],'Fizik':['VIP Fizik','Özcan Aykın'],
+      'Kimya':['Kimya Adası','Görkem Şahin'],'Biyoloji':['Dr. Biyoloji','Selin Hoca Biyoloji'],
+      'Tarih':['Benim Hocam','Sosyal Kale'],'Coğrafya':['Coğrafyanın Kodları']
+    };
+    const alanlar = { say:['Matematik','Geometri','Fizik','Kimya','Biyoloji'], ea:['Matematik','Geometri','Edebiyat','Tarih','Coğrafya'], soz:['Edebiyat','Tarih','Coğrafya','Felsefe','Din'] };
+    const simge = { Matematik:'📐', Türkçe:'📖', Geometri:'🔺', Fizik:'⚡', Kimya:'🧪', Biyoloji:'🧬', Tarih:'🏛️', Coğrafya:'🌍', Edebiyat:'🖋️', Felsefe:'💭', Din:'🕌' };
+    const temaRenk = { mor:'#2e1248', yesil:'#10391f', sari:'#4a3800', kor:'#4a1208', mavi:'#0d2c54', sb:'#000000' };
+
+    let aktifSayfa = 0;
+    function git(n) {
+      [0,1,2,3,4,5,6,7].forEach(i => {
+        $('s'+i)?.classList.toggle('goster', i===n);
+        $('yan-'+i)?.classList.toggle('aktif', i===n);
+        $('alt-'+i)?.classList.toggle('aktif', i===n);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (n === 4) goster();
+      if (n === 5) { senkronizeEt(); tablo(); }
+      aktifSayfa = n;
+      if (n === 6) sohbetCiz();
+      if (n === 7) bulmacalariCiz();
+    }
+
+    function tema(t) {
+      document.documentElement.dataset.tema = t;
+      $('meta-theme')?.setAttribute('content', temaRenk[t] || '#2e1248');
+      yaz('yks_tema', t);
+    }
+
+    function kalan(t) {
+      const f = new Date(t) - new Date();
+      if (f <= 0) return 'Sınav saati geldi!';
+      return `${Math.floor(f/864e5)} gün ${Math.floor(f%864e5/36e5)} saat ${Math.floor(f%36e5/6e4)} dk`;
+    }
+    function sayac() {
+      $('yks').textContent = kalan('2027-06-19T10:15:00+03:00');
+      $('ayt').textContent = kalan('2027-06-20T10:15:00+03:00');
+      $('msu').textContent = kalan('2027-03-20T10:15:00+03:00');
+      const f = new Date('2027-06-19T10:15:00+03:00') - new Date();
+      $('mini-tyt').textContent = f > 0 ? Math.floor(f/864e5) + ' gün' : 'Geldi!';
+    }
+
+    function havuz() {
+      const s = $('sinav').value;
+      const ekle = (l, t) => l.map(x => ({ t, d:x[0], k:x[1], s:x[2], saat:x[3], dal:x[4] }));
+      return [
+        ...(s !== 'AYT' ? ekle(tyt, 'TYT') : []),
+        ...(s !== 'TYT' ? ekle(ayt.filter(x => alanlar[$('alan').value].includes(x[0])), 'AYT') : [])
+      ];
+    }
+    function dersleriKur() {
+      const benzersiz = [...new Set(havuz().map(x => x.d))];
+      $('dersler').innerHTML = benzersiz.map(d => `<label class="inline-flex items-center gap-1.5 bg-kart border-2 border-cizgi rounded-full px-3 py-1 text-xs font-bold cursor-pointer"><input type="checkbox" value="${d}" checked> ${simge[d]} ${d}</label>`).join('');
+      ciz();
+    }
+    function ciz() {
+      const gunluk = +$('saat').value;
+      const sv = $('seviye').value;
+      const blok = $('blokTip').value;
+      const tatil = new Set([...document.querySelectorAll('#tatilGunleri input:checked')].map(c => +c.value));
+      const zayifOncelik = $('zayifOncelik').checked;
+      const denemeEkle = $('denemeEkle').checked;
+      const sira = { kolay: 0, orta: 1, zor: 2 };
+      const secili = [...document.querySelectorAll('#dersler input:checked')].map(c => c.value);
+      const bittiSet = new Set(ben?.bitti || []);
+
+      const kuyruk = secili.map(d =>
+        havuz()
+          .filter(x => x.d === d && (sv === 'hepsi' || x.s === sv))
+          .sort((a, b) => {
+            if (zayifOncelik) {
+              const ab = bittiSet.has(a.t+'|'+a.k) ? 1 : 0;
+              const bb = bittiSet.has(b.t+'|'+b.k) ? 1 : 0;
+              if (ab !== bb) return ab - bb;
+            }
+            return (b.t.localeCompare(a.t)) || (sira[a.s] - sira[b.s]);
+          })
+          .map(x => ({ ...x, yapilan: 0 }))
+      ).filter(q => q.length);
+
+      if (!kuyruk.length) { $('gov').innerHTML = '<div class="bg-kutu rounded-2xl p-5 font-bold">En az bir ders seç.</div>'; return; }
+
+      const toplam = kuyruk.flat().reduce((t, x) => t + x.saat, 0);
+      const gunSayisi = Math.ceil(toplam / gunluk);
+      let html = `<div class="bg-kutu border-2 border-vurgu rounded-2xl p-4 mb-4 font-bold text-sm">📊 ${toplam} blok · ~${gunSayisi} çalışma günü · Ritm: ${blok}</div>`;
+
+      let sirada = 0, calisilanGun = 0, takvimOffset = 0;
+      while (kuyruk.length && takvimOffset < 400) {
+        const tarih = new Date(); tarih.setDate(tarih.getDate() + takvimOffset);
+        const gunAdi = tarih.toLocaleDateString('tr-TR', { day:'numeric', month:'long', weekday:'long' });
+
+        if (tatil.has(tarih.getDay())) {
+          html += `<details class="bg-kutu/70 border border-cizgi rounded-2xl p-3.5 mb-2"><summary class="font-extrabold text-sm">🌿 Tatil / Dinlenme · ${gunAdi}</summary><div class="text-xs text-orta mt-2 font-bold">Hafif okuma veya yanlış defteri gözden geçirme.</div></details>`;
+          takvimOffset++; continue;
+        }
+
+        calisilanGun++;
+        let bloklar = '';
+        const gunDersleri = new Set();
+        for (let b = 0; b < gunluk && kuyruk.length; b++) {
+          const i = sirada % kuyruk.length;
+          const x = kuyruk[i][0];
+          const oran = x.yapilan / x.saat;
+          const [asama, is] = oran < 0.45 ? ['Konu anlatımı', 'Video + kısa not'] : oran < 0.85 ? ['Soru bankası', '35-45 soru + analiz'] : ['Tekrar & branş', 'Yanlış defteri + tarama'];
+          const linkler = oran < 0.45 ? `<div class="flex flex-wrap gap-1.5 mt-1.5">${(hocalar[x.d]||[]).map(n=>`<a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=${encodeURIComponent(n+' '+x.t+' '+x.k)}" class="bg-kutu text-orta text-xs font-bold px-2 py-0.5 rounded-lg">▶ ${n}</a>`).join('')}</div>` : '';
+          gunDersleri.add(x.d);
+          bloklar += `<div class="border-t border-cizgi pt-2.5 mt-2.5"><div class="font-extrabold text-sm">${simge[x.d]} ${b+1}. blok (${blok}): ${x.t} ${x.d} — ${x.k} <span class="text-xs text-orta">[${x.dal}]</span></div><div class="text-xs text-orta font-semibold mt-0.5">${asama} · ${is}</div>${linkler}</div>`;
+          x.yapilan++;
+          if (x.yapilan >= x.saat) { kuyruk[i].shift(); if (!kuyruk[i].length) { kuyruk.splice(i, 1); sirada = i; continue; } }
+          sirada = i + 1;
+        }
+        if (denemeEkle && calisilanGun % 7 === 0) {
+          bloklar += `<div class="border-t border-vurgu pt-2.5 mt-2.5 text-xs font-extrabold text-orta">📝 Haftalık Deneme & Hata Analizi (2 saat)</div>`;
+        }
+        html += `<details ${calisilanGun===1?'open':''} class="bg-kart border border-cizgi border-l-8 border-l-vurgu rounded-2xl p-4 mb-2.5"><summary class="flex justify-between font-extrabold text-sm"><span>Gün ${calisilanGun} · ${gunAdi} ${[...gunDersleri].map(d=>simge[d]).join(' ')}</span><span class="ok-ikon">▼</span></summary>${bloklar}</details>`;
+        takvimOffset++;
+      }
+      $('gov').innerHTML = html;
+    }
+    function programKaydet() { yaz('yks_program_html', $('gov').innerHTML); bilgiGoster('Program kaydedildi.'); }
+    function programIndir() {
+      const veri = { alan:$('alan').value, sinav:$('sinav').value, saat:+$('saat').value, blok:$('blokTip').value, tarih:new Date().toISOString() };
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(veri, null, 2)], { type:'application/json' }));
+      a.download = 'zyvenis-program.json'; a.click();
+    }
+
+    const bellek = {};
+    const oku = a => { try { return JSON.parse(localStorage.getItem(a)) ?? bellek[a] ?? null; } catch { return bellek[a] ?? null; } };
+    const yaz = (a, v) => { bellek[a] = v; try { localStorage.setItem(a, JSON.stringify(v)); } catch {} };
+
+    async function ozet(m) {
+      if (window.crypto?.subtle) {
+        const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(m));
+        return Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, '0')).join('');
+      }
+      return String(m.length);
+    }
+
+    let ben = null;
+    const degerler = {};
+    const SINIR = 12;
+    const gun = () => new Date().toLocaleDateString('sv');
+    const bugun = () => ben?.gunluk?.tarih === gun() ? ben.gunluk.idler : [];
+    const puan = u => (u.dakika || 0) + (u.adminPuan || 0) + ((u.bulmacalar || []).length * 100) + (u.bitti || []).reduce((t, id) => t + (degerler[id] || 0), 0);
+
+    function hazirla(id, k) {
+      return {
+        id, ad:k.ad, foto:k.foto||'', dakika:k.dakika||0, adminPuan:k.adminPuan||0,
+        bitti:k.bitti||[], bulmacalar:k.bulmacalar||[], gunluk:k.gunluk||{}, tarih:k.tarih||0,
+        adDegisim:k.adDegisim||0, sifreDegisim:k.sifreDegisim||0
+      };
+    }
+
+    const tumDersler = [...new Set([...tyt, ...ayt].map(x => x[0]))];
+    tumDersler.forEach(d => $('konuDersFiltre').add(new Option(d, d)));
+
+    const konuKutulari = {};
+    for (const [tur, liste] of [['TYT', tyt], ['AYT', ayt]]) {
+      const kutu = document.createElement('div');
+      kutu.className = 'bg-kutu border border-cizgi border-t-4 border-t-koyu rounded-2xl p-5';
+      const gruplar = {};
+      for (const [ders, konu, s, saat, dal] of liste) {
+        const id = `${tur}|${konu}`;
+        const p = saat * { kolay: 2, orta: 3, zor: 5 }[s];
+        degerler[id] = p;
+        (gruplar[ders] ??= {})[dal] ??= [];
+        gruplar[ders][dal].push({ id, ders, konu, p });
+      }
+      konuKutulari[tur] = { kutu, gruplar };
+      $('konuliste').append(kutu);
+    }
+
+    function konulariCiz() {
+      const dersFiltre = $('konuDersFiltre').value;
+      const arama = ($('konuAra').value || '').trim().toLowerCase();
+      for (const [tur, { kutu, gruplar }] of Object.entries(konuKutulari)) {
+        let html = `<h3 class="font-baslik text-lg mb-3">${tur} Konuları</h3>`;
+        let sayacKonu = 0;
+        for (const [ders, dallar] of Object.entries(gruplar)) {
+          if (dersFiltre !== 'hepsi' && ders !== dersFiltre) continue;
+          let dalHtml = '';
+          for (const [dal, items] of Object.entries(dallar)) {
+            const eslesen = items.filter(it => !arama || it.konu.toLowerCase().includes(arama) || dal.toLowerCase().includes(arama) || ders.toLowerCase().includes(arama));
+            if (!eslesen.length) continue;
+            sayacKonu += eslesen.length;
+            dalHtml += `<details open class="bg-kart border border-cizgi rounded-xl p-3 mb-2"><summary class="font-extrabold text-sm text-orta">${simge[ders]} ${ders} — ${dal}</summary><div class="mt-2 space-y-1.5">${
+              eslesen.map(it => `<label class="flex items-center justify-between gap-2 py-1 border-b border-cizgi/50 last:border-0 text-sm font-bold cursor-pointer"><span class="flex items-center gap-2"><input type="checkbox" data-konu-id="${it.id}"> ${it.konu}</span><span class="text-xs text-orta">+${it.p}p</span></label>`).join('')
+            }</div></details>`;
+          }
+          if (dalHtml) html += dalHtml;
+        }
+        kutu.classList.toggle('hidden', sayacKonu === 0);
+        kutu.innerHTML = html;
+      }
+      document.querySelectorAll('#konuliste input[data-konu-id]').forEach(c => {
+        c.onchange = () => {
+          if (!ben) return;
+          const id = c.dataset.konuId;
+          let b = bugun().filter(x => x !== id);
+          if (c.checked && b.length >= SINIR) { goster(); return; }
+          ben.bitti = ben.bitti.filter(x => x !== id);
+          if (c.checked) { ben.bitti.push(id); b.push(id); }
+          ben.gunluk = { tarih: gun(), idler: b };
+          kaydet();
+        };
+      });
+    }
+
+    function bulmacalariCiz() {
+      const cozulen = new Set(ben?.bulmacalar || []);
+      $('bulmacaListe').innerHTML = bulmacalar.map(b => {
+        const bitti = cozulen.has(b.id);
+        return `<div class="bg-kutu border border-cizgi border-t-4 border-t-vurgu rounded-2xl p-5 space-y-2.5">
+          <div class="font-extrabold text-sm md:text-base">${b.soru}</div>
+          <div class="text-xs font-bold text-orta">💡 İpucu: ${b.ipucu}</div>
+          ${bitti
+            ? `<div class="inline-block bg-kart border border-vurgu text-orta text-xs font-extrabold px-3 py-1.5 rounded-xl">✅ Doğru bildin (+100 puan alındı)</div>`
+            : `<div class="flex gap-2 max-w-sm"><input id="cevap-${b.id}" type="text" placeholder="Cevabın..." ${!ben?'disabled':''}><button onclick="bulmacaKontrol('${b.id}')" ${!ben?'disabled':''} class="bg-koyu text-white font-bold px-4 rounded-xl text-xs shrink-0 disabled:opacity-50">Kontrol Et</button></div>`
+          }
+        </div>`;
+      }).join('');
+    }
+    async function bulmacaKontrol(id) {
+      if (!ben) { await bilgiGoster('Bulmacadan +100 puan almak için önce giriş yap.'); return; }
+      const b = bulmacalar.find(x => x.id === id);
+      const val = ($('cevap-' + id)?.value || '').trim().toLowerCase();
+      if (!val) return;
+      if (val === b.cevap.toLowerCase()) {
+        if (!ben.bulmacalar.includes(id)) {
+          ben.bulmacalar.push(id);
+          kaydet();
+          bulmacalariCiz();
+          await bilgiGoster('Tebrikler! Doğru cevap, +100 puan hesabına eklendi 🎉');
+        }
+      } else {
+        await bilgiGoster('Yanlış cevap, tekrar dene!');
+      }
+    }
+
+    function fotoYukle(e) {
+      const file = e.target.files?.[0];
+      if (!file || !ben) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const max = 96;
+          canvas.width = max; canvas.height = max;
+          const ctx = canvas.getContext('2d');
+          const size = Math.min(img.width, img.height);
+          const sx = (img.width - size) / 2, sy = (img.height - size) / 2;
+          ctx.drawImage(img, sx, sy, size, size, 0, 0, max, max);
+          ben.foto = canvas.toDataURL('image/jpeg', 0.75);
+          kaydet();
+          $('pmesaj').textContent = 'Profil fotoğrafın güncellendi!';
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+    function fotoKaldir() {
+      if (!ben) return;
+      ben.foto = '';
+      kaydet();
+      $('pmesaj').textContent = 'Profil fotoğrafı kaldırıldı.';
+    }
+
+    async function uzakKaydet() {
+      const base = syncUrlAl();
+      if (!base || !ben) return;
+      try {
+        const key = encodeURIComponent(ben.id.replace(/[^a-z0-9]/gi, '_'));
+        await fetch(`${base}/leaderboard/${key}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ad:ben.ad, foto:ben.foto||'', puan:puan(ben), dakika:ben.dakika, konuSayisi:ben.bitti.length, guncel:Date.now() })
+        });
+      } catch {}
+    }
+    let uzakTablo = {};
+    async function senkronizeEt() {
+      const base = syncUrlAl();
+      if (!base) return;
+      try {
+        const r = await fetch(`${base}/leaderboard.json`);
+        if (r.ok) uzakTablo = (await r.json()) || {};
+      } catch {}
+      tablo();
+    }
+
+    function kaydet() {
+      goster();
+      const u = oku('yks_uyeler') || {};
+      if (ben && u[ben.id]) {
+        Object.assign(u[ben.id], { ad:ben.ad, foto:ben.foto||'', dakika:ben.dakika, adminPuan:ben.adminPuan||0, bitti:ben.bitti, bulmacalar:ben.bulmacalar, gunluk:ben.gunluk, tarih:ben.tarih, adDegisim:ben.adDegisim, sifreDegisim:ben.sifreDegisim, puan:puan(ben) });
+        yaz('yks_uyeler', u);
+      }
+      kanal?.postMessage({ tip:'puan', veri: ben ? { id:ben.id, ad:ben.ad, foto:ben.foto||'', puan:puan(ben), dakika:ben.dakika } : null });
+      uzakKaydet();
+      tablo();
+    }
+
+    function tablo() {
+      if (!ben) { $('tablo').replaceChildren(); return; }
+      const harita = new Map();
+      for (const [k, v] of Object.entries(uzakTablo || {})) {
+        if (v?.ad) harita.set(k, { ad:v.ad, foto:v.foto||'', puan:Number(v.puan)||0, dakika:Number(v.dakika)||0 });
+      }
+      for (const [eposta, u] of Object.entries(oku('yks_uyeler') || {})) {
+        const k = eposta.replace(/[^a-z0-9]/gi, '_');
+        harita.set(k, { ad:u.ad, foto:u.foto||'', puan:puan(u), dakika:u.dakika||0, benMi: eposta === ben.id });
+      }
+      const liste = [...harita.values()].sort((a,b) => b.puan - a.puan);
+      $('tablonot').textContent = syncUrlAl() ? `Ortak Firebase sunucusu aktif (${liste.length} kullanıcı).` : 'Yerel liste gösteriliyor.';
+      $('tablo').innerHTML = liste.map((u, i) => `<li class="flex items-center justify-between bg-kart border ${u.benMi?'border-vurgu border-2':'border-cizgi'} rounded-xl px-4 py-2.5">
+        <span class="flex items-center gap-2.5"><img src="${fotoGuvenli(u.foto)}" class="w-8 h-8 rounded-full object-cover border border-cizgi shrink-0"><span>#${i+1} ${temizle(u.ad)} <span class="text-xs text-orta">(${Number(u.dakika)||0} dk)</span></span></span>
+        <span class="font-sayi text-sm">${Number(u.puan)||0} p</span>
+      </li>`).join('');
+    }
+
+    let sayma = null, son = 0, ilk = 0;
+    const yazSure = ms => { const t = Math.floor(ms/1000), iki = n => String(n).padStart(2,'0'); $('ksa').textContent=iki(Math.floor(t/3600)); $('kdk').textContent=iki(Math.floor(t/60)%60); $('ksn').textContent=iki(t%60); };
+    function calis() {
+      if (sayma) { dur(); return; }
+      if (!ben) return;
+      ilk = son = Date.now(); yazSure(0); $('calis').textContent = 'Çalışmayı Bitir'; $('calisma').textContent = 'Kronometre çalışıyor — her dk +1 puan.';
+      sayma = setInterval(() => {
+        const gecen = Date.now() - son;
+        if (gecen > 300000) { dur(); return; }
+        yazSure(Date.now() - ilk);
+        if (gecen >= 60000) { const dk = Math.floor(gecen/60000); son += dk*60000; ben.dakika += dk; kaydet(); }
+      }, 1000);
+    }
+    function dur() { clearInterval(sayma); sayma = null; $('calis').textContent = 'Çalışmaya Başla'; $('calisma').textContent = ''; }
+
+    let aktifOda = 'Genel';
+    function odaSec(o) {
+      aktifOda = o;
+      document.querySelectorAll('.oda-btn').forEach(b => {
+        const sec = b.dataset.oda === o;
+        b.classList.toggle('bg-koyu', sec); b.classList.toggle('text-white', sec);
+        b.classList.toggle('bg-kutu', !sec);
+      });
+      sohbetCiz();
+    }
+    function mesajEkle(oda, yazar, foto, metin, zaman = Date.now()) {
+      const tum = oku('yks_sohbet') || {};
+      (tum[oda] ??= []).push({ yazar, foto:foto||'', metin, zaman });
+      tum[oda] = tum[oda].slice(-80);
+      yaz('yks_sohbet', tum);
+      sohbetCiz();
+    }
+    async function mesajGonder(e) {
+      e.preventDefault();
+      if (!ben) { await bilgiGoster('Mesaj yazmak için önce Hesabım sekmesinden giriş yap.'); return; }
+      const metin = $('sohbetGirdi').value.trim();
+      if (!metin) return;
+      const fotoPayload = (ben.foto && ben.foto.length < 40000) ? ben.foto : '';
+      const kayitVerisi = { yazar:ben.ad, foto:fotoPayload, metin, zaman:Date.now() };
+      mesajEkle(aktifOda, ben.ad, fotoPayload, metin, kayitVerisi.zaman);
+      kanal?.postMessage({ tip:'sohbet', oda:aktifOda, ...kayitVerisi });
+      try {
+        const r = await fetch(sohbetOdaYolu(aktifOda), {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify(kayitVerisi)
+        });
+        if (!r.ok) await bilgiGoster(`Sohbet gönderilemedi (HTTP ${r.status}).`);
+        else sohbetCiz();
+      } catch (err) {
+        await bilgiGoster(`Sohbet bağlantısı başarısız: ${err.message}`);
+      }
+      $('sohbetGirdi').value = '';
+    }
+    async function durumPaylas() {
+      if (!ben) { await bilgiGoster('Durum paylaşmak için önce giriş yap.'); return; }
+      const fotoPayload = (ben.foto && ben.foto.length < 40000) ? ben.foto : '';
+      const kayitVerisi = {
+        yazar:ben.ad,
+        foto:fotoPayload,
+        metin:`⚡ Güncel durum: ${puan(ben)} puan · ${ben.dakika || 0} dk çalışma`,
+        zaman:Date.now()
+      };
+      mesajEkle(aktifOda, ben.ad, fotoPayload, kayitVerisi.metin, kayitVerisi.zaman);
+      kanal?.postMessage({ tip:'sohbet', oda:aktifOda, ...kayitVerisi });
+      try {
+        const r = await fetch(sohbetOdaYolu(aktifOda), {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify(kayitVerisi)
+        });
+        if (!r.ok) await bilgiGoster(`Durum paylaşılamadı (HTTP ${r.status}).`);
+      } catch (err) {
+        await bilgiGoster(`Durum paylaşım hatası: ${err.message}`);
+      }
+    }
+    function sohbetTemizleYerel() {
+      const tum = oku('yks_sohbet') || {};
+      delete tum[aktifOda];
+      yaz('yks_sohbet', tum);
+      sohbetCiz();
+    }
+
+    // Firebase Web API anahtarı: doldurursan silme işlemi yönetici girişiyle yapılır (KURULUM.md)
+    const FIREBASE_API_KEY = 'BAxMU_qLQV5XWl2rQkvaCyRMDbv52_snNg2744JcLmdeHecsan3H-vtt275a3iI-pzDb1-ZBFgrtlSr6rini_hk';
+    const RAPOR_EPOSTA = 'nefepolat2@gmail.com';
+    const yoneticiMi = () => !!ben && ben.id.toLowerCase() === ADMIN_EPOSTA;
+    let gorunenMesajlar = [], cizimNo = 0, jeton = null, jetonBitis = 0;
+
+    async function sohbetCiz() {
+      const no = ++cizimNo, oda = aktifOda;
+      let liste = ((oku('yks_sohbet') || {})[oda] || []).map(m => ({ ...m, anahtar: null }));
+      try {
+        const r = await fetch(sohbetOdaYolu(oda), { cache: 'no-store' });
+        // Sunucu boşsa liste de boş olmalı; yoksa silinen mesajlar yerel kopyadan geri gelir
+        if (r.ok) liste = Object.entries((await r.json()) || {}).slice(-80).map(([anahtar, m]) => ({ ...m, anahtar }));
+      } catch {}
+      if (no !== cizimNo) return;
+      gorunenMesajlar = liste;
+      const kutu = $('sohbetKutusu');
+      const altta = kutu.scrollHeight - kutu.scrollTop - kutu.clientHeight < 60;
+      const konum = kutu.scrollTop;
+      kutu.innerHTML = liste.length ? liste.map((m, i) => {
+        const sil = yoneticiMi() && m.anahtar ? `<button type="button" onclick="mesajSil(${i})" class="underline text-[#b42318]">Sil</button>` : '';
+        const rapor = !ben || m.yazar !== ben.ad ? `<button type="button" onclick="mesajRaporla(${i})" class="underline">🚩 Raporla</button>` : '';
+        return `<div class="bg-kutu/70 border border-cizgi rounded-xl px-3 py-2 flex items-start gap-2.5">
+          <img src="${fotoGuvenli(m.foto)}" class="w-9 h-9 rounded-full object-cover border border-vurgu shrink-0 mt-0.5">
+          <div class="min-w-0 flex-1">
+            <div class="flex justify-between text-xs font-extrabold text-orta"><span>${temizle(m.yazar)}</span><span>${new Date(m.zaman || Date.now()).toLocaleTimeString('tr-TR', { hour:'2-digit', minute:'2-digit' })}</span></div>
+            <div class="text-sm font-bold mt-0.5 break-words">${temizle(m.metin)}</div>
+            <div class="flex gap-3 mt-1 text-[11px] font-extrabold text-orta">${rapor}${sil}</div>
+          </div>
+        </div>`;
+      }).join('') : '<div class="text-sm font-bold text-orta">Bu odada henüz mesaj yok. İlk mesajı sen yaz.</div>';
+      kutu.scrollTop = altta || !konum ? kutu.scrollHeight : konum;
+      $('odaTemizle').classList.toggle('hidden', !yoneticiMi());
+    }
+
+    async function yetkiEki() {
+      if (!FIREBASE_API_KEY) return '';
+      if (jeton && Date.now() < jetonBitis) return '?auth=' + jeton;
+      const password = $('adminSifre').value;
+      if (!password) throw new Error('Önce Hesabım > Yönetici Paneli’ne Firebase şifreni yaz.');
+      const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${FIREBASE_API_KEY}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: ADMIN_EPOSTA, password, returnSecureToken: true })
+      });
+      if (!r.ok) throw new Error('Firebase yönetici girişi başarısız. Şifreni kontrol et.');
+      jeton = (await r.json()).idToken; jetonBitis = Date.now() + 50 * 60000;
+      return '?auth=' + jeton;
+    }
+
+    async function sunucudanSil(yol) {
+      const r = await fetch(yol + await yetkiEki(), { method: 'DELETE' });
+      if (!r.ok) throw new Error(`Silinemedi (HTTP ${r.status}). Firebase kurallarını kontrol et.`);
+    }
+
+    async function mesajSil(i) {
+      const m = gorunenMesajlar[i], oda = aktifOda;
+      if (!yoneticiMi() || !m?.anahtar || !await onayIste('Bu mesaj herkes için silinsin mi?')) return;
+      try {
+        await sunucudanSil(`${sohbetUrlAl()}/chat/${encodeURIComponent(oda)}/${encodeURIComponent(m.anahtar)}.json`);
+        const tum = oku('yks_sohbet') || {};
+        tum[oda] = (tum[oda] || []).filter(x => !(x.zaman === m.zaman && x.yazar === m.yazar));
+        yaz('yks_sohbet', tum);
+      } catch (e) { await bilgiGoster(e.message); }
+      sohbetCiz();
+    }
+
+    async function odayiTemizle() {
+      const oda = aktifOda;
+      if (!yoneticiMi() || !await onayIste(`${oda} odasındaki TÜM mesajlar herkes için silinsin mi? Geri alınamaz.`)) return;
+      try {
+        await sunucudanSil(sohbetOdaYolu(oda));
+        const tum = oku('yks_sohbet') || {}; delete tum[oda]; yaz('yks_sohbet', tum);
+      } catch (e) { await bilgiGoster(e.message); }
+      sohbetCiz();
+    }
+
+    async function mesajRaporla(i) {
+      const m = gorunenMesajlar[i], oda = aktifOda;
+      if (!m) return;
+      if (!ben) { await bilgiGoster('Raporlamak için önce giriş yap.'); return; }
+      const iz = `${oda}|${m.anahtar || m.zaman}`;
+      const gonderilen = oku('yks_raporlar') || [];
+      if (gonderilen.includes(iz)) { await bilgiGoster('Bu mesajı zaten raporladın.'); return; }
+      if (!await onayIste(`${m.yazar} adlı kişi bu mesaj için yöneticiye raporlansın mı?`)) return;
+      try {
+        const r = await fetch(`https://formsubmit.co/ajax/${RAPOR_EPOSTA}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            _subject: 'ZYVENİS YKS - Sohbet raporu', _captcha: 'false', _template: 'table',
+            'Raporlanan kişi': m.yazar, 'Mesaj': m.metin, 'Oda': oda,
+            'Mesaj zamanı': new Date(m.zaman).toLocaleString('tr-TR'), 'Mesaj kimliği': m.anahtar || '-',
+            'Raporlayan': ben.ad
+          })
+        });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || String(d.success) !== 'true') throw new Error();
+        yaz('yks_raporlar', [...gonderilen, iz].slice(-200));
+        await bilgiGoster('Raporun yöneticiye gönderildi. Teşekkürler.');
+      } catch {
+        await bilgiGoster(`Rapor gönderilemedi. Ekran görüntüsünü ${RAPOR_EPOSTA} adresine yollayabilirsin.`);
+      }
+    }
+
+    function bilgiler() {
+      const e = $('eposta').value.trim().toLowerCase(), p = $('sifre').value;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) { $('mesaj').textContent = 'Geçerli e-posta yaz.'; return null; }
+      if (p.length < 6) { $('mesaj').textContent = 'Şifre en az 6 karakter olmalı.'; return null; }
+      return { e, p };
+    }
+    async function kayit() {
+      const b = bilgiler(); if (!b) return;
+      const ad = $('ad').value.trim(); if (!ad) { $('mesaj').textContent = 'Adını yaz.'; return; }
+      if (!$('sozlesme').checked) { $('mesaj').textContent = 'Kayıt olmak için sözleşmeyi kabul etmelisin.'; return; }
+      const u = oku('yks_uyeler') || {};
+      if (u[b.e]) { $('mesaj').textContent = 'Bu e-posta zaten kayıtlı! Giriş yap.'; return; }
+
+      const base = syncUrlAl();
+      const key = encodeURIComponent(b.e.replace(/[^a-z0-9]/gi, '_'));
+      if (base) {
+        try {
+          const r = await fetch(`${base}/leaderboard/${key}.json`);
+          if (r.ok && await r.json()) { $('mesaj').textContent = 'Bu e-posta sunucuda zaten kayıtlı! Giriş yap.'; return; }
+        } catch {}
+      }
+
+      const tuz = String(Math.random());
+      u[b.e] = { ad, foto:'', tuz, sifre: await ozet(tuz+b.p), tarih: Date.now(), sozlesme: Date.now() };
+      yaz('yks_uyeler', u); yaz('yks_oturum', b.e); ben = hazirla(b.e, u[b.e]); kaydet();
+    }
+    async function giris() {
+      const b = bilgiler(); if (!b) return;
+      const k = (oku('yks_uyeler') || {})[b.e];
+      if (!k || k.sifre !== await ozet(k.tuz+b.p)) { $('mesaj').textContent = 'E-posta veya şifre yanlış.'; return; }
+      yaz('yks_oturum', b.e); ben = hazirla(b.e, k); kaydet();
+    }
+    function cikis() { dur(); yazSure(0); yaz('yks_oturum', null); ben = null; goster(); }
+    async function hesabimiSil() {
+      if (!ben || !await onayIste('Hesabını silmek istediğine emin misin?')) return;
+      dur(); const u = oku('yks_uyeler') || {}; delete u[ben.id]; yaz('yks_uyeler', u); yaz('yks_oturum', null); ben = null; goster();
+    }
+    const bekle = t => Math.max(0, Math.ceil((t + 7*864e5 - Date.now())/864e5));
+    function adDegistir() {
+      const ad = $('yeniad').value.trim(); if (!ben) return;
+      if (bekle(ben.adDegisim)) { $('pmesaj').textContent = bekle(ben.adDegisim)+' gün bekle.'; return; }
+      if (!ad) return; ben.ad = ad; ben.adDegisim = Date.now(); $('yeniad').value = ''; kaydet(); $('pmesaj').textContent = 'İsim güncellendi.';
+    }
+    async function sifreDegistir() {
+      const eski = $('eskisifre').value, yeni = $('yenisifre').value; if (!ben) return;
+      if (bekle(ben.sifreDegisim)) { $('pmesaj').textContent = bekle(ben.sifreDegisim)+' gün bekle.'; return; }
+      const u = oku('yks_uyeler') || {}, k = u[ben.id];
+      if (!k || k.sifre !== await ozet(k.tuz+eski) || yeni.length < 6) { $('pmesaj').textContent = 'Kontrol et.'; return; }
+      k.sifre = await ozet(k.tuz+yeni); yaz('yks_uyeler', u); ben.sifreDegisim = Date.now(); kaydet(); $('pmesaj').textContent = 'Şifre güncellendi.';
+    }
+
+    const ADMIN_EPOSTA = 'nefepolat2@gmail.com';
+    function adminPaneli() {
+      const ok = !!ben && ben.id.toLowerCase() === ADMIN_EPOSTA;
+      $('adminPanel').classList.toggle('hidden', !ok);
+      $('adminFirebase').classList.toggle('hidden', !FIREBASE_API_KEY);
+      if (!ok) return;
+      const uyeler = oku('yks_uyeler') || {};
+      const liste = $('adminListe');
+      liste.replaceChildren();
+      Object.entries(uyeler).forEach(([ep, u]) => {
+        const div = document.createElement('div');
+        div.className = 'bg-kutu border border-cizgi rounded-xl p-3 space-y-2';
+        const baslik = document.createElement('div');
+        baslik.className = 'text-xs font-extrabold break-all';
+        baslik.textContent = `${u.ad} — ${ep} — ${puan(u)} puan`;
+
+        const inp = document.createElement('input');
+        inp.type = 'number'; inp.min = '1'; inp.placeholder = 'Miktar (örn: 50)'; inp.className = '!py-1.5 text-xs';
+
+        const row = document.createElement('div');
+        row.className = 'flex flex-wrap gap-2';
+
+        const ekleBtn = document.createElement('button');
+        ekleBtn.className = 'bg-koyu text-white font-bold px-3 py-1.5 rounded-lg text-xs';
+        ekleBtn.textContent = '+ Puan Ekle';
+        ekleBtn.onclick = async () => {
+          const m = Math.abs(parseInt(inp.value, 10));
+          if (!m) { await bilgiGoster('Geçerli bir sayı gir.'); return; }
+          u.adminPuan = (u.adminPuan || 0) + m;
+          uyeler[ep] = u; yaz('yks_uyeler', uyeler);
+          if (ben.id === ep) ben.adminPuan = u.adminPuan;
+          kaydet(); adminPaneli();
+        };
+
+        const cikarBtn = document.createElement('button');
+        cikarBtn.className = 'bg-[#b42318] text-white font-bold px-3 py-1.5 rounded-lg text-xs';
+        cikarBtn.textContent = '− Puan Çıkar';
+        cikarBtn.onclick = async () => {
+          const m = Math.abs(parseInt(inp.value, 10));
+          if (!m) { await bilgiGoster('Geçerli bir sayı gir.'); return; }
+          u.adminPuan = (u.adminPuan || 0) - m;
+          uyeler[ep] = u; yaz('yks_uyeler', uyeler);
+          if (ben.id === ep) ben.adminPuan = u.adminPuan;
+          kaydet(); adminPaneli();
+        };
+
+        row.append(ekleBtn, cikarBtn);
+        div.append(baslik, inp, row);
+        liste.append(div);
+      });
+    }
+
+    function goster() {
+      $('form').classList.toggle('hidden', !!ben);
+      $('profil').classList.toggle('hidden', !ben);
+      $('puanalan').classList.toggle('hidden', !ben);
+      $('sinir-kutu').classList.toggle('hidden', !ben);
+      if (ben) {
+        $('selam').textContent = `Hoş geldin, ${ben.ad}!`;
+        $('pposta').textContent = ben.id;
+        $('psure').textContent = 'Kayıt: ' + new Date(ben.tarih||Date.now()).toLocaleDateString('tr-TR');
+        $('profilFotoOnizleme').src = ben.foto || VARSAYILAN_FOTO;
+      }
+      $('ana-selam').textContent = ben ? `, ${ben.ad}` : '';
+      const durum = ben ? `${ben.ad}: ${puan(ben)} puan` : 'Giriş yapılmadı';
+      $('kim-masaustu').textContent = $('kim-mobil').textContent = durum;
+      $('puanim').textContent = $('mini-puan').textContent = ben ? puan(ben) : '0';
+      document.querySelectorAll('.uyari').forEach(x => x.textContent = ben ? '' : 'Bu alanı kullanmak için Hesabım sekmesinden giriş yap.');
+      const bLen = bugun().length;
+      $('mini-sinir').textContent = `${bLen}/${SINIR}`;
+      $('sinir').textContent = `Bugün işaretlenen alt konu: ${bLen}/${SINIR}`;
+      $('sinir-yuzde').textContent = `%${Math.min(100, Math.round(bLen/SINIR*100))}`;
+      $('sinir-bar').style.width = `${Math.min(100, Math.round(bLen/SINIR*100))}%`;
+      konulariCiz();
+      document.querySelectorAll('#konuliste input[data-konu-id]').forEach(c => {
+        c.checked = !!ben?.bitti.includes(c.dataset.konuId);
+        c.disabled = !ben || (!c.checked && bLen >= SINIR);
+      });
+      adminPaneli();
+    }
+
+    kanal?.addEventListener('message', e => {
+      if (e.data?.tip === 'sohbet' && e.data.oda === aktifOda) mesajEkle(e.data.oda, e.data.yazar, e.data.foto||'', e.data.metin, e.data.zaman);
+      if (e.data?.tip === 'puan' && e.data.veri) { uzakTablo[e.data.veri.id] = e.data.veri; tablo(); }
+    });
+
+    function baslat() {
+      for (let i = 1; i <= 12; i++) $('saat').add(new Option(i + ' blok', i, i === 4, i === 4));
+      sayac(); setInterval(sayac, 30000);
+      tema(oku('yks_tema') || 'mor');
+      dersleriKur();
+      const id = oku('yks_oturum'), k = (oku('yks_uyeler') || {})[id];
+      if (k) ben = hazirla(id, k);
+      goster(); senkronizeEt(); tablo(); bulmacalariCiz();
+      // Silinen ve yeni mesajlar açık sohbette kendiliğinden güncellensin
+      setInterval(() => { if (aktifSayfa === 6 && !document.hidden) sohbetCiz(); }, 10000);
+    }
+    baslat();
+  </script>
+</body>
+</html>
